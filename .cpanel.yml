@@ -5,6 +5,6 @@
 # Your database, src/config.php, src/mail.config.php, src/data and sessions are never touched.
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/YOURCPANELUSER/public_html/
+    - export DEPLOYPATH=/home/ojukwuco/public_html/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/rsync -a --exclude='.git' --exclude='.cpanel.yml' --exclude='.gitignore' --exclude='install.php' --exclude='src/config.php' --exclude='src/mail.config.php' --exclude='src/data' --exclude='src/sessions' --exclude='setup-code.txt' --exclude='install.lock' ./ $DEPLOYPATH
