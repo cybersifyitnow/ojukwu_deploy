@@ -1,0 +1,11 @@
+# Never commit secrets, data or installer leftovers
+src/config.php
+src/mail.config.php
+src/data/
+src/sessions/
+install.lock
+setup-code.txt
+*.sqlite
+*.sqlite3
+*.log
+.DS_Store

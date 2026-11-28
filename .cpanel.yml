@@ -1,0 +1,10 @@
+---
+# cPanel "Git Version Control" runs these tasks after each deployment.
+# 1) Replace YOURCPANELUSER with your cPanel username (File Manager shows it, e.g. /home/ojukwuxx/).
+# 2) Keep public_html/ if the site is at the root of ojukwu.com.ng.
+# Your database, src/config.php, src/mail.config.php, src/data and sessions are never touched.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/YOURCPANELUSER/public_html/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/rsync -a --exclude='.git' --exclude='.cpanel.yml' --exclude='.gitignore' --exclude='install.php' --exclude='src/config.php' --exclude='src/mail.config.php' --exclude='src/data' --exclude='src/sessions' --exclude='setup-code.txt' --exclude='install.lock' ./ $DEPLOYPATH
